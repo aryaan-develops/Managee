@@ -1,0 +1,58 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Sale {
+  id           String   @id @default(cuid())
+  date         DateTime @default(now())
+  tea          Float    @default(0)
+  emailBilling Float    @default(0)
+  specialLunch Float    @default(0)
+  partySales   Float    @default(0)
+  sodexo       Float    @default(0)
+  sodexoUPI    Float    @default(0)
+  standardUPI  Float    @default(0)
+  couponSales  Float    @default(0)
+  total        Float
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Expenditure {
+  id           String   @id @default(cuid())
+  date         DateTime @default(now())
+  category     String
+  billNo       String   @unique
+  paidAmount   Float    @default(0)
+  unpaidAmount Float    @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Invoice {
+  id                  String   @id @default(cuid())
+  invoiceNo           String   @unique
+  billDate            DateTime
+  amount              Float
+  gst                 Float    @default(5) // 5%
+  totalAmount         Float
+  tds                 Float    @default(0)
+  finalReceivedAmount Float    @default(0)
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+}
+
+model VendorPayment {
+  id             String   @id @default(cuid())
+  vendorName     String
+  chequeNo       String   @unique
+  issueDate      DateTime
+  clearingStatus String   @default("Pending") // Pending, Cleared, Bounced
+  amount         Float    @default(0)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
